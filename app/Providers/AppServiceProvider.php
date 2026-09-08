@@ -10,16 +10,28 @@ use Modules\Academic\Entities\Student;
 use Modules\Academic\Entities\Teacher;
 use Modules\Activities\Entities\Activity;
 use Modules\Core\Entities\User;
+use Modules\Library\Entities\Borrowing;
 use Modules\Messagings\app\Policies\MessagePolicy;
 use Modules\Messagings\Entities\Message;
 use Modules\Messagings\Entities\MessageAttachment;
 use Modules\Notifications\Entities\Notification;
 use Modules\Transport\Entities\Bus;
+use App\Policies\LibraryPolicy;
+use Modules\Library\Entities\BookCopy;
+use Modules\Library\Entities\Author;
+use Modules\Library\Entities\Book;
+use Modules\Library\Entities\Category;
+use Modules\Library\Entities\Fine;
+use Modules\Library\Entities\Member;
+use Modules\Library\Entities\Publisher;
 
 class AppServiceProvider extends ServiceProvider
 {
     protected $policies = [
         Message::class => MessagePolicy::class,
+        BookCopy::class => LibraryPolicy::class,
+        Borrowing::class => LibraryPolicy::class,
+        Fine::class => LibraryPolicy::class,
     ];
     /**
      * Register any application services.
@@ -43,6 +55,14 @@ class AppServiceProvider extends ServiceProvider
             'teacher' => Teacher::class,
             'guardian' => Guardian::class,
             'user' => User::class,
+            'borrowing' => Borrowing::class,
+            'author' => Author::class,
+            'book' => Book::class,
+            'category' => Category::class,
+            'member' => Member::class,
+            'publisher' => Publisher::class,
+            'book_copy' => BookCopy::class,
+            'fine' => Fine::class,
             'notification' => Notification::class,
             'activity'     => Activity::class,
             'bus'          => Bus::class,
